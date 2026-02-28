@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKM-DR 2021/2022 — LPQ At-Taqwa</title>
+    <script>/* anti-flash */(function(){var s=localStorage.getItem('lpq-theme')||'dark';document.documentElement.className=s;})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{display:['Playfair Display','serif'],sans:['DM Sans','sans-serif']}}}}</script>
+
+    <style>
+        :root{--bg-base:#0c0a09;--bg-surface:#1c1917;--bg-card:#1c1917;--bg-card-hover:#292524;--bg-input:#292524;--border:#44403c;--border-soft:#292524;--text-primary:#f5f5f4;--text-secondary:#a8a29e;--text-muted:#78716c;--text-faint:#57534e;--nav-bg:rgba(12,10,9,0.95);--nav-border:rgba(68,64,60,0.6);--footer-bg:#0c0a09;--accent:#10b981;--accent-hover:#34d399;--accent-subtle:rgba(16,185,129,0.12);--accent-border:rgba(16,185,129,0.3);--scrollbar-track:#1c1917;--blockquote-bg:rgba(41,37,36,0.6)}
+        html.light{--bg-base:#f9fafb;--bg-surface:#fff;--bg-card:#fff;--bg-card-hover:#f3f4f6;--bg-input:#f3f4f6;--border:#d1d5db;--border-soft:#e5e7eb;--text-primary:#111827;--text-secondary:#374151;--text-muted:#6b7280;--text-faint:#9ca3af;--nav-bg:rgba(249,250,251,0.95);--nav-border:rgba(209,213,219,0.8);--footer-bg:#111827;--accent:#059669;--accent-hover:#047857;--accent-subtle:rgba(5,150,105,0.08);--accent-border:rgba(5,150,105,0.25);--scrollbar-track:#e5e7eb;--blockquote-bg:rgba(243,244,246,0.9)}
+        *{transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+        .card-hover,.card-hover *{transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .3s ease,box-shadow .3s ease !important}
+        body{font-family:'DM Sans',sans-serif;background-color:var(--bg-base);color:var(--text-primary)}
+        .font-display{font-family:'Playfair Display',serif}
+        #navbar{background:var(--nav-bg);border-bottom-color:var(--nav-border)}
+        #navbar .nav-link-item{color:var(--text-secondary)}
+        #navbar .nav-link-item:hover,#navbar .nav-link-item.active{color:var(--accent)}
+        #mobile-menu{background:var(--bg-surface);border-top-color:var(--border)}
+        .page-footer{background:var(--footer-bg) !important;border-top-color:rgba(68,64,60,.4)}
+        .page-footer,.page-footer *{transition:none}
+        .page-footer{color:#a8a29e}
+        .page-footer h3,.page-footer h5,.page-footer h6{color:#f5f5f4}
+        .page-footer a{color:#a8a29e}
+        .page-footer a:hover{color:#34d399}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+        .animate-fade-in-up{animation:fadeInUp .7s ease forwards}
+        .animate-fade-in-up-delay{animation:fadeInUp .7s ease .2s forwards;opacity:0}
+        .animate-fade-in-up-delay-2{animation:fadeInUp .7s ease .4s forwards;opacity:0}
+        .shimmer-text{background:linear-gradient(90deg,var(--accent) 0%,var(--accent-hover) 40%,var(--accent) 80%,var(--accent-hover) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
+        .card-hover{transition:transform .3s ease,box-shadow .3s ease}
+        .card-hover:hover{transform:translateY(-4px)}
+        .arabic-text{font-family:'Traditional Arabic','Scheherazade New',serif;direction:rtl}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--scrollbar-track)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+        #theme-toggle{position:relative;width:52px;height:28px;border-radius:9999px;cursor:pointer;background:var(--bg-input);border:1.5px solid var(--border);flex-shrink:0;transition:background .3s,border-color .3s}
+        #theme-toggle-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1);font-size:11px;line-height:1}
+        html.light .text-stone-100{color:var(--text-primary) !important}
+        html.light .text-stone-200{color:var(--text-primary) !important}
+        html.light .text-stone-300{color:var(--text-secondary) !important}
+        html.light .text-stone-400{color:var(--text-muted) !important}
+        html.light .text-stone-500{color:var(--text-faint) !important}
+        html.light .text-stone-600{color:var(--text-faint) !important}
+        html.light .text-white{color:var(--text-primary) !important}
+        html.light .bg-stone-950{background-color:var(--bg-base) !important}
+        html.light .bg-stone-900{background-color:var(--bg-card) !important}
+        html.light .bg-stone-800{background-color:var(--bg-input) !important}
+        html.light .border-stone-800{border-color:var(--border-soft) !important}
+        html.light .border-stone-700{border-color:var(--border) !important}
+        html.light #mobile-menu{background:var(--bg-surface) !important}
+        html.light .bg-gradient-to-br{background:var(--bg-card) !important}
+        html.light .bg-stone-800\/50{background:rgba(243,244,246,.9) !important}
+        html.light .hover\:bg-stone-800:hover{background-color:var(--bg-input) !important}
+        html.light .bg-stone-900.border{background:var(--bg-card) !important;border-color:var(--border-soft) !important;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+        html.light .text-stone-300{color:var(--text-secondary) !important}
+    </style>
+
+</head>
+<body style="background-color:var(--bg-base);color:var(--text-primary)" class="antialiased">
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-all duration-300">
+    <div class="mx-auto px-[10%] h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--accent)">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="font-bold text-base tracking-tight" style="color:var(--text-primary)">LPQ At-Taqwa</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="index.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Profil</a>
+            <a href="kegiatan.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Kegiatan</a>
+            <a href="berita.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Berita</a>
+            <a href="struktur.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Struktur</a>
+            <a href="arsip.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Arsip</a>
+            <button id="theme-toggle" aria-label="Ganti tema" title="Ganti tema gelap/terang">
+                <div id="theme-toggle-knob"><span class="toggle-icon">🌙</span></div>
+            </button>
+        </div>
+        <div class="md:hidden flex items-center gap-3">
+            <button id="theme-toggle-mobile" aria-label="Ganti tema"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center transition-colors text-lg"
+                    style="background:var(--bg-input);border:1.5px solid var(--border)">
+                <span class="toggle-icon">🌙</span>
+            </button>
+            <button id="mobile-btn" class="p-2 transition-colors" style="color:var(--text-secondary)">
+                <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t px-[10%] py-5 flex flex-col gap-4"
+         style="border-top-color:var(--border);background:var(--bg-surface)">
+        <a href="index.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Profil</a>
+        <a href="kegiatan.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Kegiatan</a>
+        <a href="berita.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Berita</a>
+        <a href="struktur.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Struktur</a>
+        <a href="arsip.html" class="nav-link-item text-sm tracking-wide uppercase font-medium transition-colors duration-200">Arsip</a>
+    </div>
+</nav>
+
+<div class="pt-24 mx-auto px-[10%] pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+            <nav class="flex items-center gap-2 text-sm mb-8" style="color:var(--text-faint)">
+                <a href="berita.html" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">Berita</a>
+                <span>/</span><span style="color:var(--text-secondary)">KKM-DR 2021/2022</span>
+            </nav>
+            <span class="inline-block text-xs font-medium px-3 py-1 rounded-full mb-4" style="background:var(--accent-subtle);color:var(--accent)">Kerjasama</span>
+            <h1 class="font-display text-3xl lg:text-4xl font-bold mb-6 leading-tight" style="color:var(--text-primary)">KKM-DR 2021/2022</h1>
+            <div class="flex items-center gap-4 mb-8 pb-8" style="border-bottom:1px solid var(--border-soft)">
+                <img src="https://www.gravatar.com/avatar/e56154546cf4be74e393c62d1ae9f9d4?s=50&d=mm" class="w-10 h-10 rounded-full" alt="Admin">
+                <div><p class="text-sm font-medium" style="color:var(--text-secondary)">Admin</p><p class="text-xs" style="color:var(--text-faint)">13 Januari 2022</p></div>
+            </div>
+            <div class="rounded-2xl overflow-hidden mb-8" style="background:var(--bg-card)">
+                <img src="images/news/news1.jpeg" alt="KKM-DR 2021/2022" class="w-full object-cover max-h-80" onerror="this.style.display='none'">
+            </div>
+            <div class="leading-relaxed space-y-5 text-base" style="color:var(--text-secondary)">
+                <p>Kuliah Kerja Mahasiswa (KKM) merupakan mata kuliah intra kurikuler yang diselenggarakan oleh akademik di seluruh perguruan tinggi yang wajib diikuti oleh seluruh mahasiswa. Salah satu tujuannya adalah meningkatkan kemampuan dan wawasan mahasiswa sebagai bekal hidup di masyarakat setelah lulus studi.</p>
+                <p>Pada dasarnya Kuliah Kerja Mahasiswa (KKM) merupakan bentuk pengabdian yang dilakukan oleh mahasiswa setelah mereka mendapatkan pengetahuan, keterampilan, dan lainnya di bangku kuliah. Melalui kegiatan ini mahasiswa diharapkan dapat memberikan sekaligus mengimplementasikan berbagai hal, antara lain: pengalaman, ilmu pengetahuan, teknologi, seni, dan nilai-nilai yang baik.</p>
+                <blockquote class="border-l-4 pl-6 py-3 my-6 rounded-r-xl" style="border-left-color:var(--accent);background:var(--blockquote-bg)">
+                    <p class="italic font-display" style="color:var(--text-primary)">KKM yang diselenggarakan oleh UIN Maulana Malik Ibrahim Malang pada periode liburan semester ganjil Tahun Akademik 2021/2022 dilaksanakan oleh kelompok BANJARNEGARA di Desa Kendaga dalam bentuk KKM-DR (Dari Rumah) UIN Mengabdi 2022 dengan Tema "Moderasi Beragama dan Peningkatan Sosial Ekonomi Masyarakat".</p>
+                </blockquote>
+                <p>Program utama dalam pengembangan peta dakwah dan beberapa program lain yang telah dibuat dalam rangka memberdayakan masyarakat di Kendaga diharapkan menghasilkan informasi yang lengkap mengenai kondisi objektif unsur ataupun komponen dari sistem dakwah.</p>
+                <p>Dengan adanya kerjasama ini, LPQ At-Taqwa dan masyarakat Desa Kendaga mendapatkan manfaat berupa program-program pemberdayaan yang dapat bermanfaat dalam jangka waktu yang panjang, sekaligus memberikan pengalaman berharga bagi para mahasiswa UIN Malang dalam mengabdi kepada masyarakat.</p>
+            </div>
+            <div class="mt-12 pt-8" style="border-top:1px solid var(--border-soft)">
+                <a href="berita.html" class="inline-flex items-center gap-2 font-medium transition-colors" style="color:var(--accent)" onmouseover="this.style.filter='brightness(1.2)'" onmouseout="this.style.filter='none'">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>Kembali ke Berita
+                </a>
+            </div>
+        </div>
+
+        <aside class="space-y-8">
+            <div class="rounded-2xl p-6 sticky top-24" style="background:var(--bg-card);border:1px solid var(--border-soft)">
+                <h5 class="font-semibold mb-4 text-sm uppercase tracking-widest" style="color:var(--text-primary)">Jangkauan</h5>
+                <div class="flex flex-col gap-3 mb-6">
+                    <a href="https://www.youtube.com/channel/UCxi9vCfYqzOF3aqLFZrmYbw" target="_blank"
+                       class="flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+                        YouTube
+                    </a>
+                    <a href="mailto:kdg.lpq.attaqwa@gmail.com"
+                       class="flex items-center gap-3 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
+                       style="background:var(--accent)" onmouseover="this.style.filter='brightness(1.15)'" onmouseout="this.style.filter='none'">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        Email
+                    </a>
+                </div>
+                <h5 class="font-semibold mb-3 text-sm uppercase tracking-widest" style="color:var(--text-primary)">Tautan Islami</h5>
+                <ul class="space-y-2">
+                    <li><a href="https://litequran.net/" target="_blank" class="flex items-center gap-2 text-sm transition-colors" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">📖 Al-Quran Online</a></li>
+                    <li><a href="https://www.hadits.id/" target="_blank" class="flex items-center gap-2 text-sm transition-colors" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">📚 Search Hadist</a></li>
+                    <li><a href="https://kisahmuslim.com/" target="_blank" class="flex items-center gap-2 text-sm transition-colors" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">📜 Kisah Islam</a></li>
+                    <li><a href="https://www.kemenag.go.id/" target="_blank" class="flex items-center gap-2 text-sm transition-colors" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">🏛️ Kemenag RI</a></li>
+                </ul>
+            </div>
+        </aside>
+
+    </div>
+</div>
+
+<footer class="page-footer border-t mt-20" style="background:var(--footer-bg);border-top-color:rgba(68,64,60,0.4)">
+    <div class="mx-auto px-[10%] py-14">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--accent)">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+                    </div>
+                    <span class="font-bold text-lg" style="color:#f5f5f4">LPQ At-Taqwa</span>
+                </div>
+                <p class="text-sm leading-relaxed" style="color:#a8a29e">Desa Kendaga, Banjarmangu,<br>Banjarnegara, Jawa Tengah</p>
+                <div class="mt-4 flex gap-3">
+                    <a href="https://www.youtube.com/channel/UCxi9vCfYqzOF3aqLFZrmYbw" target="_blank"
+                       class="w-9 h-9 rounded-full flex items-center justify-center transition-colors hover:bg-red-600"
+                       style="background:#292524">
+                        <svg class="w-4 h-4" style="color:#fff" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+                    </a>
+                    <a href="mailto:kdg.lpq.attaqwa@gmail.com"
+                       class="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+                       style="background:#292524"
+                       onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#292524'">
+                        <svg class="w-4 h-4" style="color:#fff" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-semibold mb-4 text-sm uppercase tracking-widest" style="color:#f5f5f4">Navigasi</h5>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-sm transition-colors" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">Profil</a></li>
+                    <li><a href="kegiatan.html" class="text-sm transition-colors" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">Kegiatan</a></li>
+                    <li><a href="berita.html" class="text-sm transition-colors" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">Berita</a></li>
+                    <li><a href="struktur.html" class="text-sm transition-colors" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">Struktur</a></li>
+                    <li><a href="arsip.html" class="text-sm transition-colors" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">Arsip</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-semibold mb-4 text-sm uppercase tracking-widest" style="color:#f5f5f4">Kontak</h5>
+                <ul class="space-y-2 mb-6">
+                    <li><a href="mailto:kdg.lpq.attaqwa@gmail.com" class="text-sm break-all" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">kdg.lpq.attaqwa@gmail.com</a></li>
+                    <li><span class="text-sm" style="color:#a8a29e">+62 xxx-xxxx-xxxx</span></li>
+                </ul>
+                <h6 class="font-semibold mb-3 text-sm uppercase tracking-widest" style="color:#f5f5f4">Tautan Islami</h6>
+                <ul class="space-y-2">
+                    <li><a href="https://litequran.net/" target="_blank" class="text-sm" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">📖 Al-Quran Online</a></li>
+                    <li><a href="https://www.hadits.id/" target="_blank" class="text-sm" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">📚 Search Hadist</a></li>
+                    <li><a href="https://www.kemenag.go.id/" target="_blank" class="text-sm" style="color:#a8a29e" onmouseover="this.style.color='#34d399'" onmouseout="this.style.color='#a8a29e'">🏛️ Kemenag RI</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t pt-6 flex flex-col md:flex-row items-center justify-between gap-3" style="border-top-color:#292524">
+            <p class="text-sm" style="color:#78716c">&copy; 2022 LPQ At-Taqwa. All rights reserved.</p>
+            <p class="text-xs" style="color:#57534e">Desa Kendaga, Banjarmangu, Banjarnegara</p>
+        </div>
+    </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>
